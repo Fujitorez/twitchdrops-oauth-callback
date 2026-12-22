@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Returning to Twitch Drops Collector</title>
+</head>
+<body>
+  <p id="status">Returning to Twitch Drops Collector…</p>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const state = params.get("state");
+    if (!state) {
+      document.getElementById("status").textContent =
+        "Invalid Twitch authorization response. You can return to the app.";
+    } else {
+      location.replace("twitchdrops://oauth/callback" + location.search);
+    }
+  </script>
+</body>
+</html>
